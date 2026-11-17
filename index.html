@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaphyHub - GitHub Clone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{background:#0d1117;color:#e6edf3}
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+/* HEADER - Exactly like GitHub */
+header{background:#010409;border-bottom:1px solid #30363d;padding:10px 16px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10}
+.logo{font-size:32px;background:white;color:black;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.search{flex:1;max-width:400px;display:flex;align-items:center;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:6px 10px;color:#7d8590;font-size:14px}
+.search input{background:none;border:none;outline:none;color:white;width:100%;margin-left:8px}
+.header-links{display:flex;gap:16px;font-size:14px;align-items:center}
+.header-links a{color:#e6edf3;font-weight:600}
+.header-links .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ffcc00,#00a651);display:flex;align-items:center;justify-content:center;font-weight:bold;color:#111}
+.badge-new{background:#1f6feb;color:white;font-size:11px;padding:2px 6px;border-radius:20px}
+/* LAYOUT */
+.main{display:flex;max-width:1280px;margin:auto}
+.sidebar{width:300px;padding:20px 16px;border-right:1px solid #30363d;min-height:100vh}
+.sidebar h3{font-size:14px;margin:15px 0 8px}
+.repo-side{display:flex;align-items:center;gap:8px;padding:6px;border-radius:6px;cursor:pointer;font-size:14px}
+.repo-side:hover{background:#161b22}
+.repo-side .dot{width:16px;height:16px;border-radius:50%;background:#ffcc00;display:flex;align-items:center;justify-content:center;font-size:10px}
+.content{flex:1;padding:20px}
+.profile-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.profile-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#ffcc00,#00a651,#0a2a6b);display:flex;align-items:center;justify-content:center;font-size:60px;border:3px solid #30363d}
+.profile-info h1{font-size:26px;font-weight:300}
+.profile-info h1 b{font-weight:600}
+.profile-info p{color:#7d8590;margin:6px 0}
+.follow-btn{background:#21262d;border:1px solid #30363d;color:white;padding:6px 16px;border-radius:6px;font-weight:600;cursor:pointer;width:100%;margin-top:8px}
+.follow-btn:hover{background:#30363d}
+.stats{display:flex;gap:15px;font-size:14px;color:#7d8590;margin:8px 0}
+.stats b{color:white}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #30363d;margin-top:20px;overflow-x:auto;white-space:nowrap}
+.tabs button{background:none;border:none;color:#e6edf3;padding:10px 4px;font-size:14px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{border-bottom:2px solid #f78166;font-weight:600}
+.tabs button span{background:#30363d;padding:2px 8px;border-radius:20px;font-size:12px;margin-left:4px}
+.search-repo{margin:16px 0;display:flex;gap:10px}
+.search-repo input{flex:1;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px 12px;color:white;outline:none}
+.search-repo button{background:#21262d;border:1px solid #30363d;color:white;padding:8px 14px;border-radius:6px;font-weight:600;cursor:pointer}
+.search-repo button.green{background:#238636;border-color:#2ea043}
+/* REPO CARD - GitHub style */
+.repo{border-top:1px solid #30363d;padding:16px 0;display:flex;justify-content:space-between;gap:10px}
+.repo h3{font-size:20px}
+.repo h3 a{color:#58a6ff}
+.repo p{color:#7d8590;font-size:14px;margin:6px 0;line-height:1.5}
+.repo-meta{display:flex;gap:16px;font-size:12px;color:#7d8590;align-items:center;flex-wrap:wrap}
+.dot-lang{width:12px;height:12px;border-radius:50%;display:inline-block}
+.star-btn{background:#21262d;border:1px solid #30363d;color:white;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.star-btn.starred{background:#1f6feb;border-color:#1f6feb}
+.contribution{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:16px;margin-top:20px}
+.contrib-grid{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0}
+.contrib-grid div{aspect-ratio:1;background:#161b22;border-radius:2px}
+.contrib-grid div.l1{background:#0e4429}
+.contrib-grid div.l2{background:#006d32}
+.contrib-grid div.l3{background:#26a641}
+.contrib-grid div.l4{background:#39d353}
+.activity{margin-top:20px}
+.activity-item{border-top:1px solid #30363d;padding:12px 0;font-size:14px}
+.activity-item small{color:#7d8590}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:99;justify-content:center;align-items:center;padding:15px}
+.modalBox{background:#161b22;border:1px solid #30363d;padding:22px;border-radius:12px;max-width:500px;width:100%}
+.modalBox h2{margin-bottom:12px}
+.modalBox input,.modalBox textarea,.modalBox select{width:100%;padding:10px;border-radius:6px;border:1px solid #30363d;background:#0d1117;color:white;margin:8px 0;outline:none}
+.modalBox button{padding:10px 18px;border-radius:6px;border:none;font-weight:600;cursor:pointer;margin-top:8px}
+footer{border-top:1px solid #30363d;padding:20px;text-align:center;color:#7d8590;font-size:12px}
+@media(max-width:700px){.sidebar{display:none}.header-links a.hide-m{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">😸</div>
+<div class="search">🔍 <input type="text" placeholder="Search or jump to..." id="globalSearch" oninput="filterRepos()"></div>
+<div class="header-links">
+<a href="#" class="hide-m">Pull requests</a>
+<a href="#" class="hide-m">Issues</a>
+<a href="#" class="hide-m">Marketplace</a>
+<a href="#" class="hide-m">Explore</a>
+<a href="#" onclick="openNewRepo()">+ New Repo <span class="badge-new">NEW</span></a>
+<span>🔔 <span style="background:#1f6feb;border-radius:50%;padding:1px 6px;font-size:11px">3</span></span>
+<div class="avatar">T</div>
+</div>
+</header>
+
+<div class="main">
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h3>Top Repositories <span style="background:#1f6feb;color:white;padding:2px 8px;border-radius:6px;font-size:11px;cursor:pointer" onclick="openNewRepo()">New</span></h3>
+<div id="sideRepos"></div>
+<h3>Recent Activity</h3>
+<p style="font-size:13px;color:#7d8590;line-height:1.6">🟢 You pushed to <b style="color:#58a6ff">taphy-game</b><br>⭐ You starred <b style="color:#58a6ff">homabay-news</b><br>🔀 You forked <b style="color:#58a6ff">super-app</b></p>
+<h3>Explore</h3>
+<p style="font-size:13px;color:#7d8590">Trending in Kenya 🇰🇪<br>• #javascript<br>• #html-css<br>• #python</p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+<div class="profile-top">
+<div class="profile-avatar">👨‍💻</div>
+<div class="profile-info" style="flex:1;min-width:260px">
+<h1><b>Taphy Samson</b> <span style="font-size:16px;color:#7d8590">TaphySamson</span></h1>
+<p>🚀 Building cool websites in Homabay, Kenya | HTML • CSS • JS | Future Software Engineer</p>
+<p>📍 Homabay, Kenya | 🔗 taphy.dev | 📧 achien512r@gmail.com</p>
+<button class="follow-btn" id="followBtn" onclick="toggleFollow()">Follow</button>
+<div class="stats"><span>👥 <b id="followers">1,240</b> followers</span><span>• <b>89</b> following</span><span>• ⭐ <b id="totalStars">342</b> stars</span></div>
+</div>
+</div>
+
+<div class="tabs">
+<button class="on" onclick="setTab('repos',this)">📖 Overview</button>
+<button onclick="setTab('repos',this)">📚 Repositories <span id="repoCount">6</span></button>
+<button onclick="setTab('stars',this)">⭐ Stars</button>
+<button onclick="alert('Projects coming soon!')">📁 Projects</button>
+</div>
+
+<div class="search-repo">
+<input type="text" id="repoSearch" placeholder="Find a repository..." oninput="filterRepos()">
+<button onclick="filterRepos()">Type: All ▼</button>
+<button onclick="filterRepos()">Language: All ▼</button>
+<button class="green" onclick="openNewRepo()">＋ New Repository</button>
+</div>
+
+<div id="repoList"></div>
+
+<div class="contribution">
+<h3>1,240 contributions in the last year</h3>
+<p style="color:#7d8590;font-size:13px">Less &nbsp; ⬜ 🟩🟩🟩🟩 &nbsp; More</p>
+<div class="contrib-grid" id="contribGrid"></div>
+<p style="font-size:13px;color:#7d8590">🔥 Longest streak: 45 days | Current streak: 12 days</p>
+</div>
+
+<div class="activity">
+<h3>Contribution activity</h3>
+<div id="activityList"></div>
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 TaphyHub, Inc. &nbsp; Terms &nbsp; Privacy &nbsp; Security &nbsp; Status &nbsp; Docs &nbsp; Contact &nbsp; Manage cookies<br>
+<span style="color:#58a6ff">Made by Taphy Samson in Homabay ❤️</span>
+</footer>
+
+<!-- NEW REPO MODAL -->
+<div class="modal" id="modal">
+<div class="modalBox">
+<h2>📚 Create a new repository</h2>
+<p style="color:#7d8590;font-size:14px">A repository contains all project files, including revision history.</p>
+<input type="text" id="newRepoName" placeholder="Repository name e.g. my-super-app">
+<input type="text" id="newRepoDesc" placeholder="Description (optional)">
+<select id="newRepoLang"><option>HTML</option><option>JavaScript</option><option>CSS</option><option>Python</option></select>
+<textarea placeholder="README - What is this project about?" rows="2" id="newRepoReadme"></textarea>
+<div>
+<button style="background:#238636;color:white" onclick="createRepo()">Create repository</button>
+<button style="background:#21262d;color:white" onclick="closeModal()">Cancel</button>
+</div>
+<p id="createResult" style="color:#39d353;font-weight:bold;margin-top:10px"></p>
+</div>
+</div>
+
+<script>
+let repos=[
+{name:'taphy-super-game',desc:'Super game with jumping, shooting, coins and levels! Built with HTML, CSS, JS.',lang:'JavaScript',color:'#f1e05a',stars:124,forks:32,time:'Updated 2 hours ago',isPublic:true},
+{name:'taphy-news',desc:'Homabay news website with live scores, trending, and polls.',lang:'HTML',color:'#e34c26',stars:89,forks:21,time:'Updated 5 hours ago',isPublic:true},
+{name:'homabay-church',desc:'Homabay Catholic Diocese website - Mass times, prayer requests, donations.',lang:'CSS',color:'#563d7c',stars:67,forks:12,time:'Updated yesterday',isPublic:true},
+{name:'taphy-homes',desc:'Real estate website for houses in Homabay - rent and sale.',lang:'JavaScript',color:'#f1e05a',stars:45,forks:9,time:'Updated 2 days ago',isPublic:true},
+{name:'taphy-ride',desc:'Boda & Taxi app like Bolt for Homabay. Book rides, track driver.',lang:'HTML',color:'#e34c26',stars:98,forks:28,time:'Updated 3 days ago',isPublic:true},
+{name:'taphy-school',desc:'School management system - admissions, results, fees, timetable.',lang:'CSS',color:'#563d7c',stars:76,forks:15,time:'Updated 1 week ago',isPublic:true},
+];
+let starred = new Set();
+let currentTab='repos';
+
+function renderRepos(){
+  let search = (document.getElementById('repoSearch').value || document.getElementById('globalSearch').value || '').toLowerCase();
+  let filtered = repos.filter(r => {
+    if(currentTab==='stars') return starred.has(r.name);
+    return r.name.toLowerCase().includes(search) || r.desc.toLowerCase().includes(search) || r.lang.toLowerCase().includes(search);
+  });
+  document.getElementById('repoCount').innerText = repos.length;
+  let html='';
+  filtered.forEach(r=>{
+    let isStarred = starred.has(r.name);
+    html+='<div class="repo"><div><h3><a href="#" onclick="openRepo(\''+r.name+'\');return false;">'+r.name+'</a> <span style="font-size:11px;border:1px solid #30363d;padding:2px 6px;border-radius:20px;color:#7d8590">Public</span></h3><p>'+r.desc+'</p><div class="repo-meta"><span><span class="dot-lang" style="background:'+r.color+'"></span> '+r.lang+'</span><span>⭐ '+r.stars+'</span><span>🍴 '+r.forks+'</span><span>'+r.time+'</span></div></div><button class="star-btn '+(isStarred?'starred':'')+'" onclick="toggleStar(\''+r.name+'\',this)">'+(isStarred?'⭐ Starred':'☆ Star')+'</button></div>';
+  });
+  if(filtered.length==0) html='<p style="color:#7d8590;padding:20px;text-align:center">No repositories found. Try another search or create a new one!</p>';
+  document.getElementById('repoList').innerHTML=html;
+
+  // Sidebar
+  let sideHtml='';
+  repos.slice(0,6).forEach(r=>{ sideHtml+='<div class="repo-side" onclick="openRepo(\''+r.name+'\')"><div class="dot">📁</div> <span>TaphySamson / <b>'+r.name+'</b></span></div>'; });
+  document.getElementById('sideRepos').innerHTML=sideHtml;
+
+  // Activity
+  let actHtml='';
+  repos.slice(0,3).forEach(r=>{ actHtml+='<div class="activity-item">📅 <b>TaphySamson</b> pushed to <a href="#">'+r.name+'</a><br><small>'+r.time+' • 3 commits • Updated README</small></div>'; });
+  document.getElementById('activityList').innerHTML=actHtml;
+}
+function filterRepos(){ renderRepos(); }
+function setTab(tab,btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  currentTab = tab==='stars' ? 'stars' : 'repos';
+  renderRepos();
+}
+function toggleStar(name,btn){
+  let r = repos.find(x=>x.name===name);
+  if(starred.has(name)){ starred.delete(name); r.stars--; }
+  else{ starred.add(name); r.stars++; }
+  let total = repos.reduce((s,x)=>s+x.stars,0);
+  document.getElementById('totalStars').innerText=total;
+  renderRepos();
+}
+function openRepo(name){
+  let r = repos.find(x=>x.name===name);
+  alert('📁 '+r.name+'\n\n'+r.desc+'\n\nLanguage: '+r.lang+'\nStars: '+r.stars+' | Forks: '+r.forks+'\n\nFiles:\n- index.html\n- style.css\n- script.js\n- README.md\n\nClone: https://taphyhub.com/TaphySamson/'+r.name+'.git');
+}
+let following=false, followers=1240;
+function toggleFollow(){
+  following=!following;
+  if(following) followers++; else followers--;
+  document.getElementById('followers').innerText=followers.toLocaleString();
+  document.getElementById('followBtn').innerText=following?'✓ Following':'Follow';
+  document.getElementById('followBtn').style.background=following?'#238636':'#21262d';
+}
+function openNewRepo(){ document.getElementById('modal').style.display='flex'; }
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+function createRepo(){
+  let name=document.getElementById('newRepoName').value.trim();
+  let desc=document.getElementById('newRepoDesc').value || 'My new awesome project!';
+  let lang=document.getElementById('newRepoLang').value;
+  if(!name){ document.getElementById('createResult').innerText='Please enter repo name!'; return; }
+  let colors={HTML:'#e34c26',JavaScript:'#f1e05a',CSS:'#563d7c',Python:'#3572A5'};
+  repos.unshift({name:name,desc:desc,lang:lang,color:colors[lang]||'#58a6ff',stars:0,forks:0,time:'Updated just now',isPublic:true});
+  document.getElementById('createResult').innerText='✅ Repository created! TaphySamson / '+name;
+  document.getElementById('newRepoName').value='';
+  setTimeout(()=>{ closeModal(); renderRepos(); document.getElementById('createResult').innerText=''; },1200);
+}
+// Contribution graph - random green squares
+let grid=document.getElementById('contribGrid');
+for(let i=0;i<140;i++){
+  let d=document.createElement('div');
+  let r=Math.random();
+  if(r>0.8) d.className='l4'; else if(r>0.6) d.className='l3'; else if(r>0.4) d.className='l2'; else if(r>0.25) d.className='l1';
+  d.title = Math.floor(Math.random()*10)+' contributions';
+  grid.appendChild(d);
+}
+renderRepos();
+</script>
+
+</body>
+</html>
